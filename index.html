@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ساعة Glass Clock — التركيب</title>
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:#131317; --line:rgba(232,213,168,.28);
+    --gold:#e2cd9f; --ink:#f4f1ea; --muted:#9b968c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 70% at 92% -10%, rgba(192,138,62,.22), transparent 60%),
+      radial-gradient(90% 60% at 0% 105%, rgba(30,58,138,.28), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif;
+    line-height:1.75;
+    min-height:100vh;
+    padding:28px 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:26px;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px;
+    margin:0 0 16px;
+    box-shadow:0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  button.copy{
+    display:block;width:100%;border:0;border-radius:16px;
+    padding:18px 20px;font-size:19px;font-weight:700;font-family:inherit;
+    color:#1a1408;
+    background:linear-gradient(180deg,#f0dfb6,#d8bd85);
+    box-shadow:0 10px 24px -12px rgba(216,189,133,.75), inset 0 1px 0 rgba(255,255,255,.7);
+    cursor:pointer;
+  }
+  button.copy:active{transform:translateY(1px)}
+  button.copy.done{
+    color:#0d1f14;
+    background:linear-gradient(180deg,#bfe6c8,#8fcca1);
+  }
+  .status{
+    min-height:24px;margin:10px 2px 0;font-size:14px;color:var(--muted);
+    text-align:center;
+  }
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{
+    position:relative;padding-inline-start:44px;margin:0 0 16px;
+    counter-increment:s;font-size:16px;
+  }
+  ol.steps li:last-child{margin-bottom:0}
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;inset-inline-start:0;top:2px;
+    width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:15px;font-weight:700;color:var(--gold);
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+  }
+  ol.steps b{font-weight:700}
+  .hint{color:var(--muted);font-size:14px}
+  a{color:var(--gold)}
+  details{margin:0}
+  summary{
+    cursor:pointer;color:var(--gold);font-size:15px;font-weight:600;
+    list-style:none;display:flex;align-items:center;gap:8px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"‹";display:inline-block;transition:transform .18s;font-size:20px;line-height:1}
+  details[open] summary::before{transform:rotate(-90deg)}
+  pre{
+    direction:ltr;text-align:left;
+    margin:14px 0 0;padding:14px;border-radius:14px;
+    background:#07070a;border:1px solid rgba(255,255,255,.08);
+    max-height:46vh;overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;line-height:1.6;color:#d9d6cf;
+    white-space:pre;direction:ltr;unicode-bidi:isolate;
+    display:block;
+  }
+  code::selection,code *::selection{background:rgba(226,205,159,.35)}
+  .foot{margin-top:22px;text-align:center;font-size:12.5px;color:#6f6b63}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ساعة Glass Clock</h1>
+  <p class="sub">ودجت زجاجية للشاشة الرئيسية: الوقت، تحته التاريخ بالعربي، وتحته التاريخ الهجري.</p>
+
+  <div class="card">
+    <button class="copy" id="copy" type="button">انسخ الكود</button>
+    <p class="status" id="status">دوس الزرار، وبعدها الصق في تطبيق Scriptable.</p>
+  </div>
+
+  <div class="card">
+    <ol class="steps">
+      <li>نزّل تطبيق <b>Scriptable</b> من App Store (مجاني) من <a href="https://scriptable.app" target="_blank" rel="noopener">scriptable.app</a>.</li>
+      <li>افتح التطبيق، دوس <b>+</b> اللي فوق، والصق الكود اللي نسخته، وبعدين دوس <b>Done</b> وسمّي السكريبت <b>Glass Clock</b>.</li>
+      <li>ارجع للشاشة الرئيسية، اضغط مطوّل على مكان فاضي، دوس <b>+</b> فوق، واختار <b>Scriptable</b>، واختار المقاس، وبعدها <b>Edit Widget</b> واختار السكريبت <b>Glass Clock</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>لو زرار النسخ ماشتغلش</summary>
+      <p class="hint" style="margin:10px 0 0">الكود كله تحت. اضغط عليه مطوّل، اختار «تحديد الكل»، وبعدين «نسخ».</p>
+      <pre><code id="code">// ════════════════════════════════════════════════════════════════════
+//  Glass Clock — ساعة زجاجية
+//  الصق الملف ده كله جوه سكريبت جديد في تطبيق Scriptable.
+//  مافيش أي إعدادات تعدّلها: بيشتغل زي ما هو.
+//  الساعة، تحتها التاريخ بالعربي، وتحتها التاريخ الهجري.
+// ════════════════════════════════════════════════════════════════════
+
+// لو حبيت الأرقام الإنجليزية يوم، خلي القيمة false.
+const USE_ARABIC_INDIC_DIGITS = true;
+
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+const AR_WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+  "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const HIJRI_MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى",
+  "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+
+// ─── ألوان الزجاج ───
+// الخلفية اللي ورا الزجاج: تدرّج غامق + بقع لون ناعمة،
+// عشان الزجاج يبان زجاج بجد مهما كانت خلفية الشاشة.
+const P = {
+  backdrop: [
+    { t: 0.00, hex: "#0A0A0C" },
+    { t: 0.45, hex: "#121215" },
+    { t: 1.00, hex: "#08080A" }
+  ],
+  blooms: [
+    { cx: 0.92, cy: -0.06, rx: 0.62, ry: 0.85, hex: "#C08A3E", alpha: 0.16 },
+    { cx: 0.08, cy: 0.92, rx: 0.55, ry: 0.85, hex: "#1E3A8A", alpha: 0.14 }
+  ],
+  glass: [
+    { loc: 0.00, hex: "#FFFFFF", alpha: 0.26 },
+    { loc: 0.45, hex: "#F5EEE0", alpha: 0.12 },
+    { loc: 0.80, hex: "#FFFFFF", alpha: 0.04 },
+    { loc: 1.00, hex: "#000000", alpha: 0.16 }
+  ],
+  border: { hex: "#E8D5A8", alpha: 0.34 },
+  time: { hex: "#FFFFFF", alpha: 0.98 },
+  date: { hex: "#F5EFE4", alpha: 0.90 },
+  hijri: { hex: "#D8C08A", alpha: 0.72 },
+  shadow: { hex: "#000000", alpha: 0.45 }
+};
+
+// ─── المقاسات حسب حجم الودجت ───
+function metricsFor(family) {
+  if (family === "small") {
+    return {
+      w: 158, h: 158, inset: 8, radius: 26,
+      padV: 10, padH: 8,
+      timeSize: 42, dateSize: 12, hijriSize: 10,
+      gap1: 3, gap2: 2.5, shadowR: 6
+    };
+  }
+  if (family === "large") {
+    return {
+      w: 338, h: 354, inset: 12, radius: 34,
+      padV: 20, padH: 20,
+      timeSize: 76, dateSize: 17, hijriSize: 14,
+      gap1: 8, gap2: 5, shadowR: 12
+    };
+  }
+  return {
+    w: 338, h: 158, inset: 10, radius: 28,
+    padV: 12, padH: 12,
+    timeSize: 56, dateSize: 15, hijriSize: 11.5,
+    gap1: 5, gap2: 3, shadowR: 9
+  };
+}
+
+// ─── الأرقام ───
+function digits(value) {
+  const s = String(value);
+  if (!USE_ARABIC_INDIC_DIGITS) return s;
+  let out = "";
+  for (let i = 0; i &lt; s.length; i++) {
+    const c = s.charAt(i);
+    const n = c.charCodeAt(0) - 48;
+    out += (n &gt;= 0 &amp;&amp; n &lt;= 9) ? AR_DIGITS.charAt(n) : c;
+  }
+  return out;
+}
+
+function pad2(n) {
+  return n &lt; 10 ? "0" + n : String(n);
+}
+
+// ─── الوقت ───
+function formatTime(d) {
+  return digits(pad2(d.getHours())) + ":" + digits(pad2(d.getMinutes()));
+}
+
+// ─── التاريخ الميلادي ───
+function formatGregorian(d, family) {
+  const weekday = AR_WEEKDAYS[d.getDay()] || "";
+  const day = digits(d.getDate());
+  const month = AR_MONTHS[d.getMonth()] || "";
+  if (family === "small") {
+    return weekday + " " + day + " " + month;
+  }
+  return weekday + " " + day + " " + month + " " + digits(d.getFullYear());
+}
+
+// ─── التاريخ الهجري ───
+function formatHijri(d) {
+  const h = hijriOf(d);
+  const monthName = HIJRI_MONTHS[h.month - 1];
+  if (!monthName) return "";
+  return digits(h.day) + " " + monthName + " " + digits(h.year) + " هـ";
+}
+
+// الطريقة الأدق والمتاحة على iOS: تقويم أم القرى من النظام.
+// لو النظام ماوفرّهاش، بنحسب بالطريقة الحسابية (ممكن تفرق يوم).
+function hijriOf(d) {
+  const viaSystem = hijriFromSystem(d);
+  if (viaSystem) return viaSystem;
+  return hijriTabular(d);
+}
+
+function hijriFromSystem(d) {
+  try {
+    if (typeof Intl === "undefined" || !Intl.DateTimeFormat) return null;
+    const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+      day: "numeric", month: "numeric", year: "numeric"
+    });
+    const cal = String(fmt.resolvedOptions().calendar || "").toLowerCase();
+    if (cal.indexOf("islamic") !== 0) return null;
+    if (typeof fmt.formatToParts !== "function") return null;
+    const parts = fmt.formatToParts(d);
+    let day = 0, month = 0, year = 0;
+    for (let i = 0; i &lt; parts.length; i++) {
+      const p = parts[i];
+      if (p.type === "day") day = parseInt(p.value, 10);
+      else if (p.type === "month") month = parseInt(p.value, 10);
+      else if (p.type === "year") year = parseInt(p.value, 10);
+    }
+    if (!day || !month || !year || month &lt; 1 || month &gt; 12) return null;
+    return { day: day, month: month, year: year };
+  } catch (e) {
+    return null;
+  }
+}
+
+function gregorianToJD(y, m, d) {
+  if (m &lt; 3) { y -= 1; m += 12; }
+  const a = Math.floor(y / 100);
+  const b = 2 - a + Math.floor(a / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524.5;
+}
+
+function hijriToJD(y, m, d) {
+  return d + Math.ceil(29.5 * (m - 1)) + (y - 1) * 354 +
+    Math.floor((3 + 11 * y) / 30) + 1948439.5 - 1;
+}
+
+function hijriTabular(d) {
+  const jd = gregorianToJD(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  const year = Math.floor((30 * (jd - 1948439.5) + 10646) / 10631);
+  const month = Math.min(12, Math.ceil((jd - (29 + hijriToJD(year, 1, 1))) / 29.5) + 1);
+  const day = Math.round(jd - hijriToJD(year, month, 1) + 1);
+  return { day: day, month: month, year: year };
+}
+
+// ─── ألوان ───
+function hexToRGB(hex) {
+  let h = String(hex).replace("#", "");
+  if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+  return {
+    r: parseInt(h.substring(0, 2), 16),
+    g: parseInt(h.substring(2, 4), 16),
+    b: parseInt(h.substring(4, 6), 16)
+  };
+}
+
+function rgbToHex(c) {
+  function part(n) {
+    const v = Math.max(0, Math.min(255, Math.round(n)));
+    const s = v.toString(16);
+    return s.length === 1 ? "0" + s : s;
+  }
+  return "#" + part(c.r) + part(c.g) + part(c.b);
+}
+
+// لون التدرّج عند نسبة t بين 0 و 1
+function rampColor(stops, t) {
+  const x = Math.max(0, Math.min(1, t));
+  let a = stops[0], b = stops[stops.length - 1];
+  for (let i = 0; i &lt; stops.length - 1; i++) {
+    if (x &gt;= stops[i].t &amp;&amp; x &lt;= stops[i + 1].t) { a = stops[i]; b = stops[i + 1]; break; }
+  }
+  const span = (b.t - a.t) || 1;
+  const f = (x - a.t) / span;
+  const ca = hexToRGB(a.hex), cb = hexToRGB(b.hex);
+  return new Color(rgbToHex({
+    r: ca.r + (cb.r - ca.r) * f,
+    g: ca.g + (cb.g - ca.g) * f,
+    b: ca.b + (cb.b - ca.b) * f
+  }), 1);
+}
+
+// ─── الخلفية: تدرّج + بقع لون ناعمة (بديل الضبابية) ───
+function makeBackdrop(w, h) {
+  const ctx = new DrawContext();
+  ctx.size = new Size(w, h);
+  ctx.opaque = false;
+  ctx.respectScreenScale = true;
+
+  // تدرّج رأسي، شريحة كل نقطة
+  for (let y = 0; y &lt; h; y++) {
+    const t = h &lt;= 1 ? 0 : y / (h - 1);
+    ctx.setFillColor(rampColor(P.backdrop, t));
+    ctx.fillRect(new Rect(0, y, w, 1));
+  }
+
+  // بقع لون: دواير متراكبة بألفا صغيرة = تدرّج شعاعي ناعم
+  for (let i = 0; i &lt; P.blooms.length; i++) {
+    const b = P.blooms[i];
+    const steps = 26;
+    const stepAlpha = 1 - Math.pow(1 - b.alpha, 1 / steps);
+    for (let s = steps; s &gt;= 1; s--) {
+      const k = s / steps;
+      const rw = b.rx * w * 2 * k;
+      const rh = b.ry * h * 2 * k;
+      ctx.setFillColor(new Color(b.hex, stepAlpha));
+      ctx.fillEllipse(new Rect(b.cx * w - rw / 2, b.cy * h - rh / 2, rw, rh));
+    }
+  }
+
+  return ctx.getImage();
+}
+
+// ─── تدرّج الزجاج: لمعة من فوق لتحت ───
+function glassGradient() {
+  const g = new LinearGradient();
+  g.colors = P.glass.map(function (s) { return new Color(s.hex, s.alpha); });
+  g.locations = P.glass.map(function (s) { return s.loc; });
+  g.startPoint = new Point(0, 0);
+  g.endPoint = new Point(0, 1);
+  return g;
+}
+
+// ─── سطر نص متوسّط ───
+function addLine(parent, text, font, color, shadowRadius) {
+  const row = parent.addStack();
+  row.layoutHorizontally();
+  row.addSpacer(null);
+  const t = row.addText(text);
+  t.font = font;
+  t.textColor = new Color(color.hex, color.alpha);
+  t.lineLimit = 1;
+  t.minimumScaleFactor = 0.6;
+  t.centerAlignText();
+  if (shadowRadius &gt; 0) {
+    t.shadowColor = new Color(P.shadow.hex, P.shadow.alpha);
+    t.shadowRadius = shadowRadius;
+    t.shadowOffset = new Point(0, 1);
+  }
+  row.addSpacer(null);
+  return t;
+}
+
+// ─── بناء الودجت ───
+function buildWidget(family, now) {
+  const m = metricsFor(family);
+
+  const widget = new ListWidget();
+  widget.setPadding(m.inset, m.inset, m.inset, m.inset);
+  widget.spacing = 0;
+  widget.backgroundImage = makeBackdrop(m.w, m.h);
+
+  const panel = widget.addStack();
+  panel.layoutVertically();
+  panel.centerAlignContent();
+  panel.cornerRadius = m.radius;
+  panel.borderWidth = 1;
+  panel.borderColor = new Color(P.border.hex, P.border.alpha);
+  panel.backgroundGradient = glassGradient();
+  panel.setPadding(m.padV, m.padH, m.padV, m.padH);
+
+  panel.addSpacer(null);
+  addLine(panel, formatTime(now), Font.mediumSystemFont(m.timeSize), P.time, m.shadowR);
+  panel.addSpacer(m.gap1);
+  addLine(panel, formatGregorian(now, family), Font.mediumSystemFont(m.dateSize), P.date, m.shadowR * 0.7);
+  panel.addSpacer(m.gap2);
+  addLine(panel, formatHijri(now), Font.regularSystemFont(m.hijriSize), P.hijri, m.shadowR * 0.7);
+  panel.addSpacer(null);
+
+  // يتحدّث أول ما تبدأ الدقيقة الجديدة (iOS بيقرر فعليًا)
+  const next = new Date(now.getTime());
+  next.setSeconds(0, 0);
+  next.setMinutes(next.getMinutes() + 1);
+  widget.refreshAfterDate = next;
+
+  return widget;
+}
+
+// لو حصل أي خطأ غير متوقع، نعرض ساعة بسيطة بدل شاشة فاضية
+function buildFallback(now) {
+  const widget = new ListWidget();
+  widget.backgroundColor = new Color("#0A0D16", 1);
+  widget.setPadding(12, 12, 12, 12);
+  const t = widget.addText(formatTime(now));
+  t.font = Font.mediumSystemFont(42);
+  t.textColor = Color.white();
+  t.centerAlignText();
+  const d = widget.addText(formatGregorian(now, "medium"));
+  d.font = Font.systemFont(12);
+  d.textColor = new Color("#FFFFFF", 0.8);
+  d.centerAlignText();
+  return widget;
+}
+
+async function main() {
+  const now = new Date();
+  let family = "medium";
+  try {
+    if (config.widgetFamily) family = config.widgetFamily;
+  } catch (e) {}
+
+  let widget;
+  try {
+    widget = buildWidget(family, now);
+  } catch (e) {
+    widget = buildFallback(now);
+  }
+
+  Script.setWidget(widget);
+
+  // معاينة داخل التطبيق قبل ما تضيفه على الشاشة
+  if (!config.runsInWidget) {
+    try {
+      if (family === "small") await widget.presentSmall();
+      else if (family === "large") await widget.presentLarge();
+      else await widget.presentMedium();
+    } catch (e) {
+      await widget.presentMedium();
+    }
+  }
+
+  Script.complete();
+}
+
+main();
+</code></pre>
+    </details>
+  </div>
+
+  <p class="foot">مافيش إعدادات تعدّلها. الكود شغال زي ما هو.</p>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var code = document.getElementById('code');
+  var status = document.getElementById('status');
+  var timer = null;
+
+  function flash(text, ok) {
+    status.textContent = text;
+    status.style.color = ok ? '#9ed6ae' : '#e0b46a';
+    btn.classList.toggle('done', !!ok);
+    btn.textContent = ok ? 'اتنسخ ✓' : 'انسخ الكود';
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.textContent = 'انسخ الكود';
+      status.style.color = '';
+      status.textContent = 'دوس الزرار، وبعدها الصق في تطبيق Scriptable.';
+    }, 4000);
+  }
+
+  function selectAll() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(code);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  btn.addEventListener('click', function () {
+    var text = code.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        flash('الكود اتنسخ. روح لتطبيق Scriptable والصقه.', true);
+      }).catch(function () {
+        if (legacyCopy(text)) flash('الكود اتنسخ. روح لتطبيق Scriptable والصقه.', true);
+        else { selectAll(); flash('مقدرناش ننسخ لوحدنا — الكود متحدد، اضغط مطوّل واختار «نسخ».', false); }
+      });
+    } else if (legacyCopy(text)) {
+      flash('الكود اتنسخ. روح لتطبيق Scriptable والصقه.', true);
+    } else {
+      selectAll();
+      flash('مقدرناش ننسخ لوحدنا — الكود متحدد، اضغط مطوّل واختار «نسخ».', false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
